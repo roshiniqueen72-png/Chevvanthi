@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fashion Dress Store</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:#f4f4f4;
+}
+
+/* HEADER */
+
+header{
+background:black;
+color:white;
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+}
+
+nav a{
+color:white;
+margin:10px;
+text-decoration:none;
+}
+
+.cart{
+background:#ff4081;
+padding:8px 15px;
+border-radius:20px;
+}
+
+/* SEARCH */
+
+.search-box{
+text-align:center;
+padding:20px;
+}
+
+.search-box input{
+width:60%;
+padding:10px;
+font-size:16px;
+border-radius:5px;
+border:1px solid gray;
+}
+
+/* PRODUCTS */
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+padding:30px;
+}
+
+.card{
+background:white;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+overflow:hidden;
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.card img{
+width:100%;
+height:250px;
+object-fit:cover;
+}
+
+.card h3{
+margin:10px;
+}
+
+.price{
+margin:10px;
+color:#ff4081;
+font-weight:bold;
+}
+
+button{
+margin:10px;
+padding:10px;
+background:black;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+width:90%;
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+header{
+flex-direction:column;
+text-align:center;
+}
+
+.search-box input{
+width:90%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>Chevvanthi Fashion Hub</h2>
+
+<nav>
+<a href="#">Home</a>
+<a href="#">Collections</a>
+<a href="#">Contact</a>
+</nav>
+
+<div class="cart">
+Cart: <span id="cart-count">0</span>
+</div>
+
+</header>
+
+<div class="search-box">
+<input type="text" id="searchInput" placeholder="Search for dresses..." onkeyup="searchDress()">
+</div>
+
+<div class="products" id="productList">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1520975922203-bdb7c7a4b8c0">
+<h3>Red Party Dress</h3>
+<p class="price">$400 to 2000</p>
+<button onclick="addToCart()">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1516826957135-700dedea698c">
+<h3>Women Casual Shirt</h3>
+<p class="price">$300 to $1000</p>
+<button onclick="addToCart()">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1">
+<h3>Women Summer Gown</h3>
+<p class="price">$300</p>
+<button onclick="addToCart()">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9">
+<h3>Kids Party Dress</h3>
+<p class="price">$950</p>
+<button onclick="addToCart()">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1520974735194-8f3d1b5f2c75">
+<h3>Women Formal Suit</h3>
+<p class="price">$400 to 4000</p>
+<button onclick="addToCart()">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1519744346363-d2d1d3b2b1f5">
+<h3>Kids Casual Wear</h3>
+<p class="price">$500</p>
+<button onclick="addToCart()">Add to Cart</button>
+</div>
+
+</div>
+
+<script>
+
+/* CART SYSTEM */
+
+let cart = 0
+
+function addToCart(){
+cart++
+document.getElementById("cart-count").innerText = cart
+}
+
+/* SEARCH SYSTEM */
+
+function searchDress(){
+
+let input = document.getElementById("searchInput").value.toLowerCase()
+let cards = document.querySelectorAll(".card")
+
+cards.forEach(card => {
+
+let title = card.querySelector("h3").innerText.toLowerCase()
+
+if(title.includes(input)){
+card.style.display="block"
+}else{
+card.style.display="none"
+}
+
+})
+
+}
+
+</script>
+
+</body>
+</html>
